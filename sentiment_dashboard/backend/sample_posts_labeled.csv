@@ -1,0 +1,3 @@
+time,platform,lang,text,,cleaned_text,model_label,model_score
+10:32,Twitter,EN,Love the new update,[' performance is great!'],love the new update,POSITIVE,0.9998496770858765
+10:15,Reddit,EN,Support is too slow and unhelpful.,,support is too slow and unhelpful.,NEGATIVE,0.9994447827339172

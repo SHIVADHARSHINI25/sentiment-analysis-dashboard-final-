@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sentiment Intelligence Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google Font (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons (optional) -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginSection" class="login">
+    <div class="login__card">
+      <div class="login__badge">Sentiment Intel</div>
+      <h1 class="login__title">Sign in to your insights</h1>
+      <p class="login__subtitle">
+        Track real-time brand mood and explore sentiment across social conversations.
+      </p>
+
+      <label class="login__label">Name</label>
+      <input id="loginName" class="login__input" type="text" placeholder="Your name" />
+
+      <label class="login__label">Email</label>
+      <input id="loginEmail" class="login__input" type="email" placeholder="you@example.com" />
+
+      <label class="login__label">Password</label>
+      <input id="loginPassword" class="login__input" type="password" placeholder="Enter password" />
+
+      <button id="loginButton" class="login__button">Continue to dashboard</button>
+      <p class="login__hint">Demo login only. You can use any password for now.</p>
+    </div>
+    <div class="login__side">
+      <h2>Enterprise Sentiment Radar</h2>
+      <p>Analyze tweets, reviews and feedback with transformer-based sentiment models.</p>
+    </div>
+  </div>
+
+  <!-- Main app layout -->
+  <div class="layout" id="appLayout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">SI</span>
+        <span class="sidebar__title">Sentiment Intel</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <!-- 1. Upload -->
+        <a href="#" class="sidebar__link sidebar__link--active" data-section="upload">
+          <i class="bx bx-upload"></i>
+          <span>Upload</span>
+        </a>
+        <!-- 2. Overview -->
+        <a href="#" class="sidebar__link" data-section="overview">
+          <i class="bx bxs-dashboard"></i>
+          <span>Overview</span>
+        </a>
+        <!-- 3. Analyze -->
+        <a href="#" class="sidebar__link" data-section="analyze">
+          <i class="bx bxs-edit"></i>
+          <span>Analyze</span>
+        </a>
+        <!-- 4. Aspects -->
+        <a href="#" class="sidebar__link" data-section="aspects">
+          <i class="bx bxs-analyse"></i>
+          <span>Aspects</span>
+        </a>
+        <!-- 5. Emotions -->
+        <a href="#" class="sidebar__link" data-section="emotions">
+          <i class="bx bxs-brain"></i>
+          <span>Emotions</span>
+        </a>
+        <!-- 6. Forecast -->
+        <a href="#" class="sidebar__link" data-section="forecast">
+          <i class="bx bxs-time"></i>
+          <span>Forecast</span>
+        </a>
+        <!-- 7. Alerts -->
+        <a href="#" class="sidebar__link" data-section="alerts">
+          <i class="bx bxs-bell"></i>
+          <span>Alerts</span>
+        </a>
+        <!-- 8. History -->
+        <a href="#" class="sidebar__link" data-section="history">
+          <i class="bx bxs-time-five"></i>
+          <span>History</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__profile">
+        <div class="sidebar__avatar" id="profileAvatar">U</div>
+        <div class="sidebar__info">
+          <div class="sidebar__name" id="profileName">Guest User</div>
+          <div class="sidebar__role" id="profileEmail">Not signed in</div>
+        </div>
+      </div>
+      <button id="logoutButton" class="sidebar__logout">Logout</button>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <!-- Header -->
+      <header class="header">
+        <div class="header__left">
+          <button class="header__menu" id="sidebarToggle">
+            <i class="bx bx-menu"></i>
+          </button>
+          <h1 class="header__title">Enterprise Sentiment Dashboard</h1>
+        </div>
+        <div class="header__right">
+          <div class="header__select-group">
+            <label for="brandSelect">Brand</label>
+            <select id="brandSelect">
+              <option value="brandA">Brand A</option>
+              <option value="brandB">Brand B</option>
+              <option value="brandC">Brand C</option>
+              <option value="brandD">Brand D</option>
+              <option value="brandE">Brand E</option>
+            </select>
+          </div>
+          <div class="header__select-group">
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect">
+              <option value="all">All</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </div>
+          <div class="header__badge">
+            Real‑time
+          </div>
+        </div>
+      </header>
+
+      <!-- Content sections -->
+      <main class="content">
+
+        <!-- Upload section -->
+        <section class="section section--active" id="section-upload">
+          <h2 class="section__title">Upload dataset</h2>
+
+          <div class="card card--full">
+            <div class="card__header">
+              <h3>CSV upload</h3>
+              <span class="card__tag">Step 1 · Data first</span>
+
+              <div style="margin-left:auto; font-size:12px; color:#9ca3af;">
+
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta" style="margin-bottom: 1rem;">
+                The application follows a data-first workflow, where users must upload a dataset
+                before accessing analytics, ensuring data integrity and meaningful insights.
+              </p>
+
+              <input id="csvFileInput" type="file" accept=".csv" style="display:none;" />
+              <button id="csvUploadButton" class="login__button">Choose CSV file</button>
+              <span id="csvUploadStatus" class="login__hint" style="margin-left: 0.75rem;">
+                Please choose a CSV file first.
+              </span>
+
+              <div class="grid grid--2cols" style="margin-top: 2rem;">
+                <div class="card card--chart">
+                  <div class="card__header">
+                    <h3>Sentiment distribution</h3>
+                    <span class="card__tag">Uploaded data</span>
+                  </div>
+                  <div class="card__body">
+                    <div class="chart-placeholder">
+                      <canvas id="uploadedSentimentBar"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card card--chart">
+                  <div class="card__header">
+                    <h3>Score distribution</h3>
+                    <span class="card__tag">Histogram</span>
+                  </div>
+                  <div class="card__body">
+                    <div class="chart-placeholder">
+                      <canvas id="uploadedHistChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid--2cols">
+                <div class="card card--chart">
+                  <div class="card__header">
+                    <h3>Score vs length</h3>
+                    <span class="card__tag">Scatter</span>
+                  </div>
+                  <div class="card__body">
+                    <div class="chart-placeholder">
+                      <canvas id="uploadedScatterChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card card--chart">
+                  <div class="card__header">
+                    <h3>Sentiment over samples</h3>
+                    <span class="card__tag">Line</span>
+                  </div>
+                  <div class="card__body">
+                    <div class="chart-placeholder">
+                      <canvas id="uploadedLineChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card card--full" style="margin-top:1.5rem;">
+                <div class="card__header">
+                  <h3>Sample rows</h3>
+                  <span class="card__tag" id="sampleRowsTag">Click a bar to drill down</span>
+                </div>
+                <div class="card__body">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Sentiment</th>
+                        <th>Score</th>
+                        <th>Text</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sampleRowsBody">
+                      <!-- Filled from JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Overview section -->
+        <section class="section" id="section-overview">
+          <h2 class="section__title">Overview</h2>
+
+          <button id="exportOverviewButton" class="login__button"
+                  style="margin-bottom:12px; padding:6px 12px; font-size:12px; width:auto;">
+            Download summary (CSV)
+          </button>
+
+          <div class="grid grid--cards">
+            <div class="card">
+              <div class="card__label">Sentiment Health Score</div>
+              <div class="card__value" id="healthScore">82</div>
+              <div class="card__meta">Target &gt; 75</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Positive</div>
+              <div class="card__value" id="positivePct">64%</div>
+              <div class="card__meta">+5% vs last 24h</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Negative</div>
+              <div class="card__value" id="negativePct">21%</div>
+              <div class="card__meta">-3% vs last 24h</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Volume (24h)</div>
+              <div class="card__value" id="volumeCount">12.4k</div>
+              <div class="card__meta">Twitter + Reddit</div>
+            </div>
+            <div class="card">
+              <div class="card__label">Manual Analyses</div>
+              <div class="card__value" id="manualCount">0</div>
+              <div class="card__meta">This session</div>
+            </div>
+          </div>
+
+          <div class="grid grid--1col">
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Manual Analyses Split</h3>
+                <span class="card__tag">Your analyses</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="manualHistoryPie"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid--2cols">
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Sentiment over Time</h3>
+                <span class="card__tag">Last 7 days</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="sentimentTrendChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Language Split</h3>
+                <span class="card__tag">Live</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="languagePieChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--full">
+            <div class="card__header">
+              <h3>Recent Posts</h3>
+              <span class="card__tag">Sample data</span>
+            </div>
+            <div class="card__body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Platform</th>
+                    <th>Language</th>
+                    <th>Sentiment</th>
+                    <th>Excerpt</th>
+                  </tr>
+                </thead>
+                <tbody id="recentPostsBody">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Aspects section -->
+        <section class="section" id="section-aspects">
+          <h2 class="section__title">Aspect‑Based Sentiment</h2>
+          <div class="grid grid--2cols">
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Top Aspects by Sentiment</h3>
+                <span class="card__tag">Sample data</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="aspectBarChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <h3>Aspect Summary</h3>
+              </div>
+              <div class="card__body">
+                <ul class="list" id="aspectSummaryList">
+                  <!-- Filled by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Emotions section -->
+        <section class="section" id="section-emotions">
+          <h2 class="section__title">Emotion Detection</h2>
+          <div class="grid grid--2cols">
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Emotion Radar</h3>
+                <span class="card__tag">Joy, Anger, Fear...</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="emotionRadarChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <h3>Emotion Highlights</h3>
+              </div>
+              <div class="card__body">
+                <ul class="list" id="emotionHighlightsList">
+                  <!-- Filled by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Forecast section -->
+        <section class="section" id="section-forecast">
+          <h2 class="section__title">Sentiment Forecast</h2>
+          <div class="grid grid--2cols">
+            <div class="card card--chart">
+              <div class="card__header">
+                <h3>Forecast (Next 72h)</h3>
+                <span class="card__tag">Sample forecast</span>
+              </div>
+              <div class="card__body">
+                <div class="chart-placeholder">
+                  <canvas id="forecastLineChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <h3>Key Predictions</h3>
+              </div>
+              <div class="card__body">
+                <ul class="list" id="forecastSummaryList">
+                  <!-- Filled by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analyze section -->
+        <section class="section" id="section-analyze">
+          <h2 class="section__title">Analyze Text</h2>
+          <div class="card card--full">
+            <div class="card__header">
+              <h3>Single Text Analysis</h3>
+              <span class="card__tag">Uses transformer model</span>
+            </div>
+            <div class="card__body">
+              <div class="test-box">
+                <label for="textTypeSelect" style="font-size:12px;color:#9ca3af;">Text type</label>
+                <select id="textTypeSelect" style="margin-bottom:8px;">
+                  <option value="tweet">Tweet</option>
+                  <option value="review">Review</option>
+                  <option value="feedback">Feedback</option>
+                </select>
+
+                <textarea
+                  id="testTextInput"
+                  rows="4"
+                  placeholder="Type a tweet, review, or feedback here..."
+                ></textarea>
+                <button id="testAnalyzeButton">Analyze Sentiment</button>
+              </div>
+              <div id="testResult" class="test-result"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- History section -->
+        <section class="section" id="section-history">
+          <h2 class="section__title">Analysis History</h2>
+          <div class="card card--full">
+            <div class="card__header">
+              <h3>Past Analyses</h3>
+              <span class="card__tag">Local session</span>
+            </div>
+            <div class="card__body">
+              <div style="margin-bottom:8px; font-size:12px; color:#9ca3af;">
+                Filter:
+                <select id="historyFilterSelect">
+                  <option value="all">All</option>
+                  <option value="POSITIVE">Positive</option>
+                  <option value="NEGATIVE">Negative</option>
+                  <option value="NEUTRAL">Neutral</option>
+                </select>
+              </div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Sentiment</th>
+                    <th>Confidence</th>
+                    <th>Text</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alerts section -->
+        <section class="section" id="section-alerts">
+          <h2 class="section__title">Alerts & Events</h2>
+          <div class="card card--full">
+            <div class="card__header">
+              <h3>Active Alerts</h3>
+              <span class="card__tag">Dynamic thresholds</span>
+            </div>
+            <div class="card__body">
+
+              <div style="margin-bottom:12px; font-size:12px; color:#9ca3af;">
+                Alert settings:
+                Critical if negative % >
+                <input id="alertCriticalInput" type="number" value="40" min="0" max="100"
+                       style="width:60px; margin:0 4px;">
+                Warning if negative % >
+                <input id="alertWarningInput" type="number" value="25" min="0" max="100"
+                       style="width:60px; margin:0 4px;">
+                <button id="alertSaveButton"
+                        style="margin-left:8px; padding:4px 10px; font-size:11px;">
+                  Save
+                </button>
+              </div>
+
+              <ul class="alerts" id="alertsList">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/app.js"></script>
+
+  <!-- Helper so upload button opens file dialog -->
+  <script>
+    const csvBtn = document.getElementById('csvUploadButton');
+    const csvInput = document.getElementById('csvFileInput');
+    if (csvBtn && csvInput) {
+      csvBtn.addEventListener('click', () => csvInput.click());
+    }
+  </script>
+</body>
+</html>
